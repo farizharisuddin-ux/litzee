@@ -1,0 +1,223 @@
+
+@import 'react-day-picker/dist/style.css'; /* Import react-day-picker styles */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Light Theme (Default if .dark is not present on html) */
+  :root {
+    --background: 0 0% 100%; /* White */
+    --foreground: 240 10% 3.9%; /* Near Black */
+
+    --card: 0 0% 100%; /* White */
+    --card-foreground: 240 10% 3.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+
+    --primary: 33 95% 58%; /* Was Bright Blue (217 91% 60%) -> Now Primary Orange */
+    --primary-foreground: 210 40% 98%; /* Light Gray/White for contrast on primary */
+
+    --secondary: 220 15% 90%; /* Lighter Gray for secondary elements */
+    --secondary-foreground: 240 10% 3.9%;
+
+    --muted: 220 15% 90%;
+    --muted-foreground: 240 5% 45%; /* Darker Muted Gray */
+
+    --accent: 39 100% 55%; /* Was Neon Blue Accent (200 100% 50%) -> Now Accent Orange */
+    --accent-foreground: 240 10% 3.9%; /* Dark for contrast on accent */
+
+    --destructive: 0 72% 51%; /* Red */
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 85%; /* Lighter Border */
+    --input: 220 15% 95%; /* Input Background (very light gray) */
+    --ring: 33 95% 65%; /* Was Lighter Blue (217 91% 70%) -> Now Lighter Primary Orange */
+
+    --chart-1: 33 95% 58%; /* Was blue, now matches new primary orange */
+    --chart-2: 260 60% 60%; /* Purple - unchanged */
+    --chart-3: 39 100% 55%; /* Was blue, now matches new accent orange */
+    --chart-4: 280 70% 65%; /* Pink/Purple - unchanged */
+    --chart-5: 300 80% 70%; /* Pink - unchanged */
+
+    --radius: 0.5rem;
+
+    /* Sidebar - Light Theme */
+    --sidebar-background: 0 0% 98%; /* Very Light Gray, almost white */
+    --sidebar-foreground: 240 10% 3.9%;
+    --sidebar-primary: 33 95% 58%; /* Orange */
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 39 100% 55%; /* Orange */
+    --sidebar-accent-foreground: 240 10% 3.9%;
+    --sidebar-border: 220 15% 85%;
+    --sidebar-ring: 33 95% 65%; /* Orange */
+
+    /* Glows and Lasers for Light Theme (Orange hues) */
+    --light-theme-glow-accent-hsla: hsla(39, 100%, 70%, 0.2); /* Lighter accent orange */
+    --light-theme-glow-primary-hsla: hsla(33, 95%, 73%, 0.15); /* Lighter primary orange */
+    --light-theme-laser-accent-hsla: hsla(39, 100%, 70%, 0.05);
+    --light-theme-laser-primary-hsla: hsla(33, 95%, 73%, 0.04);
+  }
+
+  /* Dark Theme */
+  .dark {
+    --background: 240 0% 0%; /* Black */
+    --foreground: 210 40% 98%; /* Light Gray/White */
+
+    --card: 240 10% 5%; /* Slightly Lighter Dark Blue */
+    --card-foreground: 210 40% 98%;
+
+    --popover: 240 10% 4%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 33 95% 58%; /* Was Bright Blue (217 91% 60%) -> Now Primary Orange */
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 260 50% 15%; /* Darker Purple */
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 20% 20%; /* Muted Blue/Gray */
+    --muted-foreground: 210 40% 70%; /* Lighter Muted Gray */
+
+    --accent: 39 100% 55%; /* Was Neon Blue Accent (200 100% 50%) -> Now Accent Orange */
+    --accent-foreground: 240 10% 3%; /* Dark for contrast on accent */
+
+    --destructive: 0 72% 51%; /* Red */
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 20% 25%; /* Darker Border */
+    --input: 220 20% 15%; /* Input Background */
+    --ring: 33 95% 65%; /* Was Lighter Blue (217 91% 70%) -> Now Lighter Primary Orange */
+
+    --chart-1: 33 95% 58%; /* Was blue, now matches new primary orange */
+    --chart-2: 260 60% 60%; /* Purple - unchanged */
+    --chart-3: 39 100% 55%; /* Was blue, now matches new accent orange */
+    --chart-4: 280 70% 65%; /* Pink/Purple - unchanged */
+    --chart-5: 300 80% 70%; /* Pink - unchanged */
+
+    /* Sidebar - Dark Theme */
+    --sidebar-background: 240 0% 2%; /* Near Black */
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 33 95% 58%; /* Orange */
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 39 100% 55%; /* Orange */
+    --sidebar-accent-foreground: 240 10% 3%;
+    --sidebar-border: 220 20% 25%;
+    --sidebar-ring: 33 95% 65%; /* Orange */
+
+    /* Glows and Lasers for Dark Theme (Orange hues) */
+    --dark-theme-glow-accent-hsla: hsla(39, 100%, 55%, 0.2); /* Base accent orange */
+    --dark-theme-glow-primary-hsla: hsla(33, 95%, 58%, 0.15); /* Base primary orange */
+    --dark-theme-laser-accent-hsla: hsla(39, 100%, 55%, 0.03);
+    --dark-theme-laser-primary-hsla: hsla(33, 95%, 58%, 0.02);
+  }
+}
+
+/* Define the slow light animation */
+@keyframes subtle-glow-drift {
+  0% { background-position: 0% 50%, 0% 0%, 100% 100%, 0% 50%, 0% 0%; }
+  25% { background-position: 100% 50%, 50% 50%, 50% 50%, 100% 50%, 50% 50%; }
+  50% { background-position: 100% 0%, 100% 100%, 0% 0%, 100% 0%, 100% 100%; }
+  75% { background-position: 0% 0%, 50% 50%, 50% 50%, 0% 0%, 50% 50%; }
+  100% { background-position: 0% 50%, 0% 0%, 100% 100%, 0% 50%, 0% 0%; }
+}
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Default to light theme glows/lasers (will be overridden by .dark body if .dark is on html) */
+    background:
+      repeating-linear-gradient(
+        45deg,
+        var(--light-theme-laser-accent-hsla),
+        var(--light-theme-laser-accent-hsla) 1px,
+        transparent 1px,
+        transparent 30px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        var(--light-theme-laser-primary-hsla),
+        var(--light-theme-laser-primary-hsla) 1px,
+        transparent 1px,
+        transparent 40px
+      ),
+      radial-gradient(ellipse at 70% 30%, var(--light-theme-glow-accent-hsla) 0%, transparent 40%),
+      radial-gradient(ellipse at 30% 70%, var(--light-theme-glow-primary-hsla) 0%, transparent 50%),
+      hsl(var(--background)); /* Ensure body background respects the --background variable */
+    background-size: 300% 300%, 300% 300%, 200% 200%, 200% 200%, 100%;
+    animation: subtle-glow-drift 60s ease infinite;
+    min-height: 100vh;
+  }
+
+  /* Apply dark theme glows/lasers when .dark class is present on html */
+  html.dark body {
+    background:
+      repeating-linear-gradient(
+        45deg,
+        var(--dark-theme-laser-accent-hsla),
+        var(--dark-theme-laser-accent-hsla) 1px,
+        transparent 1px,
+        transparent 30px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        var(--dark-theme-laser-primary-hsla),
+        var(--dark-theme-laser-primary-hsla) 1px,
+        transparent 1px,
+        transparent 40px
+      ),
+      radial-gradient(ellipse at 70% 30%, var(--dark-theme-glow-accent-hsla) 0%, transparent 40%),
+      radial-gradient(ellipse at 30% 70%, var(--dark-theme-glow-primary-hsla) 0%, transparent 50%),
+      hsl(var(--background)); /* Use the dark --background variable */
+    background-size: 300% 300%, 300% 300%, 200% 200%, 200% 200%, 100%;
+  }
+}
+
+@layer components {
+  .neon-glow {
+    /* Light theme neon glow */
+    text-shadow:
+      0 0 3px hsl(var(--foreground)), /* Base text visibility */
+      0 0 5px hsla(var(--accent), 0.7),
+      0 0 10px hsla(var(--accent), 0.5),
+      0 0 15px hsla(var(--accent), 0.3);
+  }
+  .dark .neon-glow {
+    /* Dark theme neon glow */
+    text-shadow:
+      0 0 2px hsla(var(--foreground), 0.7), /* Subtle base for dark theme */
+      0 0 5px hsla(var(--accent), 0.9),
+      0 0 10px hsla(var(--accent), 0.7),
+      0 0 15px hsla(var(--accent), 0.5),
+      0 0 20px hsla(var(--accent), 0.3);
+  }
+
+  /* Calendar Dropdown Styles */
+  /* General container for dropdowns */
+  .rdp-caption_dropdowns {
+    @apply flex gap-2 justify-center;
+  }
+  
+  /* Styling for native <select> used in `captionLayout="dropdown"` */
+  .rdp-caption_dropdowns select {
+    @apply py-1 px-2 border border-input rounded-md bg-background text-foreground;
+    @apply focus:outline-none focus:ring-2 focus:ring-ring;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+  }
+
+  /* Styling for <button> triggers used in `captionLayout="dropdown-buttons"` */
+  /* The class for the trigger button is just .rdp-button */
+  .rdp-caption_dropdowns .rdp-button {
+    @apply h-9 px-3 rounded-md text-foreground; /* This sets the text color to be theme-adaptive */
+    @apply border border-input bg-transparent hover:bg-accent hover:text-accent-foreground;
+    @apply focus:outline-none focus:ring-2 focus:ring-ring;
+  }
+}
